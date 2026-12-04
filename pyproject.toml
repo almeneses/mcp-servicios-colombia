@@ -37,6 +37,7 @@ Issues = "https://github.com/almeneses/mcp-servicios-colombia/issues"
 
 [project.scripts]
 mcp-datos-gov-co = "mcp_servicios_co.servers.datos_gov_co:main"
+mcp-secop = "mcp_servicios_co.servers.secop:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mcp_servicios_co"]

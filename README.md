@@ -29,7 +29,7 @@ herramientas que el agente puede invocar.
 | MCP | Servicio | Autenticación | Estado |
 |---|---|---|---|
 | [`datos-gov-co`](src/mcp_servicios_co/servers/datos_gov_co.py) | [datos.gov.co](https://www.datos.gov.co) (Socrata / datos abiertos) | No requiere | ✅ Listo |
-| `secop` | SECOP I/II (contratación pública) | No requiere | 🚧 Planeado |
+| [`secop`](src/mcp_servicios_co/servers/secop.py) | [SECOP II / SECOP Integrado](https://www.datos.gov.co) (contratación pública) | No requiere | ✅ Listo |
 | `rues` | RUES (registro único empresarial) | Requiere captcha | 🚧 Planeado |
 | `simit` | SIMIT (comparendos) | No requiere | 🚧 Planeado |
 | `dian` | DIAN (RUT, facturación) | Certificado digital | 🚧 Planeado |
@@ -80,6 +80,18 @@ hermes mcp add datos-gov-co --command "uv run --directory /ruta/a/mcp-servicios-
 El servidor habla MCP sobre stdio: ejecuta
 `uv run --directory <repo> python -m mcp_servicios_co.servers.datos_gov_co` como proceso hijo
 y conecta ese stdio.
+
+## Herramientas de `secop`
+
+- **`contratos_por_entidad`** — contratos de una alcaldía, gobernación, hospital… por nombre o
+  NIT, con rango de fechas y valor mínimo.
+- **`contratos_por_proveedor`** — contratos adjudicados a una empresa o persona por nombre,
+  NIT o cédula.
+- **`resumen_contratos`** — suma y cuenta agrupadas por modalidad, entidad, proveedor o mes
+  (la agregación se hace en el servidor con SoQL, sin traer las filas).
+
+Cambia `dataset: "secop2"` (contratos electrónicos) por `dataset: "integrado"` para incluir
+también SECOP I.
 
 ## Herramientas de `datos-gov-co`
 

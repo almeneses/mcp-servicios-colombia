@@ -21,7 +21,7 @@
 | **Autoría** | Alejandro Meneses — almeneses (GitHub) |
 | **Licencia** | MIT |
 | **Rama principal** | `main` |
-| **Estado** | En construcción 🚧 — 1 de 5 servidores listos |
+| **Estado** | En construcción 🚧 — 2 de 5 servidores listos |
 
 ## 1. Propósito y no-propósito
 
@@ -169,11 +169,12 @@ git push
 | 2026-12-04 | Adoptar Conventional Commits | Historial legible y automatizable |
 | 2026-12-04 | Adoptar licencia MIT y `CONSTITUTION.md` como fuente única de verdad | Claridad legal y operativa |
 | 2026-12-04 | El catálogo de Socrata usa `limit`, no `$limit` | `$limit` en `/api/catalog/v1` devuelve 0 resultados sin error |
+| 2026-12-04 | SECOP se sirve desde datos.gov.co, no desde un portal aparte | Evita scraping: `jbjy-vk9h` (SECOP II) y `rpmr-utcd` (Integrado) son Socrata con SoQL |
 
 ## 10. Notas y tareas pendientes
 
 - [x] Servidor `datos-gov-co` con `buscar_datasets`, `columnas_dataset`, `consultar_dataset`.
-- [ ] Servidor `secop` (SECOP II vía Socrata, mismo pipeline).
+- [x] Servidor `secop` con `contratos_por_entidad`, `contratos_por_proveedor`, `resumen_contratos`.
 - [ ] Servidor `simit` (comparendos por documento).
 - [ ] Evaluar `rues` (requiere captcha: buscar API oficial o descartar).
 - [ ] Publicar en PyPI cuando haya al menos 3 servidores estables.
