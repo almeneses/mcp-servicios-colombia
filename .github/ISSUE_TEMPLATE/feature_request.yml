@@ -1,0 +1,40 @@
+name: "✨ Nueva funcionalidad"
+description: "Propón un servidor, herramienta o mejora."
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: "¿Qué problema resuelve?"
+      description: "Describe el caso de uso real: qué pregunta querría hacerle a un agente."
+      placeholder: |
+        "Quiero preguntarle a un agente cuáles son mis comparendos del SIMIT."
+    validations:
+      required: true
+
+  - type: input
+    id: fuente
+    attributes:
+      label: "Servicio público / fuente de datos"
+      description: "Entidad y URL de la API o del portal, si la conoces."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: autenticacion
+    attributes:
+      label: "¿La fuente requiere autenticación?"
+      options:
+        - "No, es pública"
+        - "Sí, requiere API key"
+        - "Sí, requiere certificado o login del usuario"
+        - "No lo sé"
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: "Alternativas consideradas"
+      description: "¿Existe ya alguna librería o wrapper que se pueda reutilizar?"

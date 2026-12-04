@@ -1,11 +1,28 @@
 # MCP Servicios Colombia
 
+[![CI](https://github.com/almeneses/mcp-servicios-colombia/actions/workflows/ci.yml/badge.svg)](https://github.com/almeneses/mcp-servicios-colombia/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Servidores [MCP (Model Context Protocol)](https://modelcontextprotocol.io) para conectarse con
 servicios públicos de Colombia desde cualquier agente de IA (Claude Desktop, Hermes, VS Code,
 Cursor, Continue y cualquier cliente que hable MCP).
 
 Cada MCP es un servidor independiente que envuelve una API pública y expone sus datos como
 herramientas que el agente puede invocar.
+
+## Tabla de contenido
+
+- [Estado](#estado)
+- [Instalación](#instalación)
+- [Uso](#uso)
+- [Herramientas de `datos-gov-co`](#herramientas-de-datos-gov-co)
+- [Desarrollo](#desarrollo)
+- [Estructura](#estructura)
+- [Cómo contribuir](#cómo-contribuir)
+- [Licencia](#licencia)
 
 ## Estado
 
@@ -19,28 +36,34 @@ herramientas que el agente puede invocar.
 
 ## Instalación
 
+Requiere Python 3.10 o superior y [`uv`](https://docs.astral.sh/uv/) (crea y gestiona el
+entorno virtual; no hace falta activarlo a mano).
+
 ```bash
 git clone https://github.com/almeneses/mcp-servicios-colombia.git
 cd mcp-servicios-colombia
-python -m venv .venv && source .venv/bin/activate
-pip install -e .
+uv sync          # crea .venv e instala dependencias desde uv.lock
 ```
 
-Requiere Python 3.10 o superior.
+Para desarrollo: `make dev` (sync + hooks de pre-commit).
 
 ## Uso
 
 ### Claude Desktop
 
 `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
-`%APPDATA%\Claude\claude_desktop_config.json` (Windows):
+`%APPDATA%\Claude\claude_desktop_config.json` (Windows). `uv run` resuelve el entorno solo:
 
 ```json
 {
   "mcpServers": {
     "datos-gov-co": {
-      "command": "python",
-      "args": ["-m", "mcp_servicios_co.servers.datos_gov_co"]
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory", "/ruta/a/mcp-servicios-colombia",
+        "python", "-m", "mcp_servicios_co.servers.datos_gov_co"
+      ]
     }
   }
 }
@@ -49,21 +72,22 @@ Requiere Python 3.10 o superior.
 ### Hermes Agent
 
 ```bash
-hermes mcp add datos-gov-co --command "python -m mcp_servicios_co.servers.datos_gov_co"
+hermes mcp add datos-gov-co --command "uv run --directory /ruta/a/mcp-servicios-colombia python -m mcp_servicios_co.servers.datos_gov_co"
 ```
 
 ### Cualquier otro cliente
 
 El servidor habla MCP sobre stdio: ejecuta
-`python -m mcp_servicios_co.servers.datos_gov_co` como proceso hijo y conecta ese stdio.
+`uv run --directory <repo> python -m mcp_servicios_co.servers.datos_gov_co` como proceso hijo
+y conecta ese stdio.
 
 ## Herramientas de `datos-gov-co`
 
-- **`buscar_datasets`** — busca datasets por texto y filtra por categoría, entidad o etiqueta.
-- **`consultar_dataset`** — consulta filas de un dataset con filtros estilo SoQL (`where`, `order`,
-  `limit`, `offset`), útil para precios, contratos, estadísticas, predios, etc.
-- **`columnas_dataset`** — devuelve el esquema (nombres y tipos de columna) para escribir filtros
-  correctos.
+- **`buscar_datasets`** — busca datasets por texto y filtra por categoría del portal.
+- **`columnas_dataset`** — devuelve el esquema (nombre técnico, nombre legible y tipo) de un
+  dataset, necesario para escribir filtros correctos.
+- **`consultar_dataset`** — consulta filas con SoQL (`where`, `select`, `order`, `limit`,
+  `offset`): contratos, precios, estadísticas, predios, etc.
 
 Ejemplo de conversación:
 
@@ -73,23 +97,40 @@ Ejemplo de conversación:
 ## Desarrollo
 
 ```bash
-pip install -e ".[dev]"
-ruff check .
-pytest
+make dev        # entorno + hooks
+make check      # lint + formato + pruebas (lo mismo que corre la CI)
+make test-live  # incluye las pruebas que golpean las APIs reales
 ```
 
-Las pruebas con `-m live` golpean las APIs reales; el resto usa respuestas simuladas.
+Equivalente sin `make`:
+
+```bash
+uv sync --all-extras
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest -m "not live"
+```
+
+Las pruebas marcadas con `live` consultan las APIs reales: son las que detectan cambios de
+esquema o comportamientos silenciosos de los portales.
 
 ## Estructura
 
 ```
 src/mcp_servicios_co/
 ├── core/          # cliente HTTP compartido (reintentos, timeouts, caché)
-└── servers/       # un módulo por servicio público, cada uno con su FastMCP
+└── servers/       # un módulo por servicio público, cada uno con su MCPServer
 ```
 
-Para agregar un servicio nuevo: crea `servers/<servicio>.py` con su propio `FastMCP`, reutiliza
-`core.http`, añade pruebas y actualiza la tabla de estado.
+Para agregar un servicio nuevo: crea `servers/<servicio>.py` con su propio `MCPServer`, reutiliza
+`core.http`, añade pruebas (incluida una `live`) y actualiza la tabla de estado. Los detalles
+están en [`CONTRIBUTING.md`](CONTRIBUTING.md) y las reglas del proyecto en
+[`CONSTITUTION.md`](CONSTITUTION.md).
+
+## Cómo contribuir
+
+Lee [`CONTRIBUTING.md`](CONTRIBUTING.md). Los PR usan
+[Conventional Commits](https://www.conventionalcommits.org/) y deben pasar `make check` y la CI.
 
 ## Licencia
 

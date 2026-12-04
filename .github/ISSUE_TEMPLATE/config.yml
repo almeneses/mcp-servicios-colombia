@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Guía de contribución"
+    url: https://github.com/almeneses/mcp-servicios-colombia/blob/main/CONTRIBUTING.md
+    about: "Cómo montar el entorno, convenciones y cómo agregar un servidor."
+  - name: "Constitución del proyecto"
+    url: https://github.com/almeneses/mcp-servicios-colombia/blob/main/CONSTITUTION.md
+    about: "Propósito, stack, convenciones y decisiones técnicas."

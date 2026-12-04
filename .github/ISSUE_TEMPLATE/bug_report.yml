@@ -1,0 +1,60 @@
+name: "🐛 Reporte de bug"
+description: "Reporta un comportamiento inesperado, un fallo o una regresión."
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por reportar! Revisa que no exista un issue similar abierto y consulta
+        [`CONSTITUTION.md`](https://github.com/almeneses/mcp-servicios-colombia/blob/main/CONSTITUTION.md).
+
+  - type: input
+    id: servidor
+    attributes:
+      label: "Servidor"
+      description: "¿Qué servidor MCP falla? (p. ej. datos-gov-co)"
+      placeholder: "datos-gov-co"
+    validations:
+      required: true
+
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: "Descripción del problema"
+      description: "Explica de forma clara qué está fallando."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduccion
+    attributes:
+      label: "Pasos para reproducir"
+      placeholder: |
+        1. `make dev`
+        2. Invocar la herramienta `consultar_dataset` con dataset_id=... y where=...
+        3. Observar el error
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: "Comportamiento esperado"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Comportamiento actual"
+      description: "Incluye el mensaje de error completo."
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "Versión"
+      description: "Commit o release donde lo viste."
+      placeholder: "main @ 5fe2514"

@@ -5,22 +5,58 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  # Calidad: lo mismo que corre `make check` en local, con uv y los hooks de pre-commit.
+  quality:
+    name: Calidad
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Sincronizar entorno
+        run: uv sync
+
+      - name: Pre-commit (higiene + Ruff + uv-lock)
+        run: uv run pre-commit run --all-files --show-diff-on-failure
+
+      - name: Pruebas (sin red)
+        run: uv run pytest -m "not live"
+
+  # Matriz: confirma que el paquete funciona en el mínimo soportado y en Python reciente.
+  # No clava la versión del proyecto; solo comprueba compatibilidad.
+  matrix:
+    name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.10", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar uv y Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Instalar
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
-      - name: Ruff
-        run: ruff check .
-      - name: Tests
-        run: pytest -m "not live"
+          enable-cache: true
+
+      - name: Sincronizar entorno
+        run: uv sync
+
+      - name: Pruebas
+        run: uv run pytest -m "not live"

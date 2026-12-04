@@ -1,0 +1,37 @@
+name: "🔬 Spike de investigación"
+description: "Investigación técnica acotada en el tiempo para reducir una incertidumbre."
+title: "[Spike]: "
+labels: ["spike"]
+body:
+  - type: textarea
+    id: pregunta
+    attributes:
+      label: "Pregunta a responder"
+      description: "Una sola pregunta, verificable."
+      placeholder: "¿Expone el RUES una API consultable sin captcha?"
+    validations:
+      required: true
+
+  - type: input
+    id: timebox
+    attributes:
+      label: "Timebox"
+      description: "Tiempo máximo de la investigación."
+      placeholder: "4 horas"
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterio
+    attributes:
+      label: "Criterio de éxito"
+      description: "Cómo sabremos que la pregunta quedó respondida."
+      placeholder: "Un script que devuelva la ficha de una empresa por NIT, o el descarte documentado."
+    validations:
+      required: true
+
+  - type: textarea
+    id: hallazgos
+    attributes:
+      label: "Hallazgos"
+      description: "Se completa al cerrar el spike, con evidencia (logs, capturas, enlaces)."
