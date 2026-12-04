@@ -137,8 +137,12 @@ mcp-servicios-colombia/
 - **Estrategia de ramas:** `feat/...`, `fix/...`, `docs/...`, `refactor/...`, `test/...`, `chore/...`; integración vía Pull Request.
 - **Commits:** [Conventional Commits](https://www.conventionalcommits.org/) —
   `feat:`, `fix:`, `docs:`, `refactor:`, `style:`, `test:`, `chore:`.
-- **Identidad git:** se resuelve con la configuración global de la máquina; el proyecto no
-  impone nombre ni correo.
+- **Identidad git:** automática vía `includeIf`. Todo repo bajo `~/projects/` hereda de
+  `~/.gitconfig-personal`:
+  - Nombre: `Alejandro Meneses`
+  - Correo: `almenesesp@gmail.com`
+  - Llave SSH: `~/.ssh/id_ed25519` (`IdentitiesOnly=yes`, registrada en GitHub como `almeneses`)
+  - Remotos en **SSH** (`git@github.com:almeneses/<repo>.git`), no HTTPS.
 
 ## 8. Flujo diario (commit + push)
 
