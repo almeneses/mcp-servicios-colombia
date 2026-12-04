@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-servicios-colombia"
+version = "0.1.0"
+description = "Servidores MCP para servicios públicos de Colombia (datos.gov.co, SECOP, RUES, SIMIT y más)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Alejandro Meneses" }]
+keywords = ["mcp", "model-context-protocol", "colombia", "datos-abiertos", "open-data"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+]
+dependencies = [
+  "mcp>=2.3.0",
+  "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.23",
+  "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/almeneses/mcp-servicios-colombia"
+Issues = "https://github.com/almeneses/mcp-servicios-colombia/issues"
+
+[project.scripts]
+mcp-datos-gov-co = "mcp_servicios_co.servers.datos_gov_co:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_servicios_co"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+  "live: golpea la API real de datos.gov.co (requiere red)",
+]
